@@ -1,0 +1,4 @@
+# our additions
+.env
+library.db
+.pytest_cache/
