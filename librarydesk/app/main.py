@@ -4,6 +4,7 @@ from fastapi import FastAPI
 
 from app import models #noqa: F401(makes the tables known to SQLAlchemy)
 from app.database import Base, engine
+from app.routers import auth, books
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -11,6 +12,9 @@ async def lifespan(app: FastAPI):
     yield
 
 app = FastAPI(title="LibraryDesk", version="1.0.0", lifespan=lifespan)
+
+app.include_router(auth.router)
+app.include_router(books.router)
 
 @app.get("/health")
 def health():

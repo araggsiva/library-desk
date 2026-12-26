@@ -36,8 +36,8 @@ class Loan(Base):
     returned_on: Mapped[date |None]
     fine: Mapped[int] = mapped_column(default=0)
 
-    user: Mapped["User"] = relationship(back_populates="Loans")
-    book: Mapped["Book"] = relationship(back_populates="Loans")
+    user: Mapped["User"] = relationship(back_populates="loans")
+    book: Mapped["Book"] = relationship(back_populates="loans")
 
 
 
