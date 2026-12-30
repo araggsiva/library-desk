@@ -10,6 +10,7 @@ class User(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(80))
     email: Mapped[str] = mapped_column(String(120), unique=True, index=True)
+    phone: Mapped[str | None] = mapped_column(String(15))
     hashed_Password : Mapped[str] = mapped_column(String(255))
     role: Mapped[str] = mapped_column(String(20), default= "member")
 
@@ -31,7 +32,7 @@ class Loan(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     book_id: Mapped[int] = mapped_column(ForeignKey("books.id"), index=True)
-    barrowed_on: Mapped[date]
+    borrowed_on: Mapped[date] = mapped_column("barrowed_on")
     due_on: Mapped[date]
     returned_on: Mapped[date |None]
     fine: Mapped[int] = mapped_column(default=0)

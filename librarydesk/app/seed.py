@@ -1,5 +1,5 @@
 from sqlalchemy import select
-from app.database import Base, SessionLocal, engine
+from app.database import SessionLocal
 from app.config import settings
 from app.models import Book, User
 from app.security import hash_password
@@ -11,9 +11,7 @@ BOOKS = [
     ("Deep Work", "Cal Newport", "9781455586691", 1),
     ("Think Like a Programmer", "V. Anton Spraul", "9781593274245", 2),
 ]
-
 def run() -> None:
-    Base.metadata.create_all(engine)
     with SessionLocal() as db:
         if not db.scalar(select(User).where(User.email == settings.librarian_email)):
             db.add(User(name="Head Librarian",
@@ -27,5 +25,5 @@ def run() -> None:
         db.commit()
     print("Seed done:", len(BOOKS), "books")
 
-    if __name__ == "__main__":
-        run()
+if __name__ == "__main__":
+    run()

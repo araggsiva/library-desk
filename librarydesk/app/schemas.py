@@ -25,12 +25,15 @@ class Token(BaseModel):
 
 #------Books------
 
-class BooksCreate(BaseModel):
+class BookCreate(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     author: str = Field(min_length=1, max_length=120)
     isbn: str = Field(min_length=10, max_length=13)
     copies_total: int = Field(ge=1, le=100)
 
+class BookUpdate(BaseModel):
+    title: Optional[str] = Field(default=None, min_length=1, max_length=200)
+    author: Optional[str] = Field(default=None, min_length=1, max_length=120)
 
 class BookOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -44,14 +47,14 @@ class BookOut(BaseModel):
 
 #---------loans-----
 
-class Loans(BaseModel):
+class LoanOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
     user_id: int
-    barrowed_on: date
+    borrowed_on: date
     due_on: date
-    returned_on: date
+    returned_on: Optional[date]
     fine: int
     book: BookOut
     
